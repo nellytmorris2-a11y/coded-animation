@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Rooted — animation rebuild v2</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101522;color:#eef4ff;font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:16px}.app{width:min(100%,560px)}.stage{overflow:hidden;border:1px solid #53617a;border-radius:18px;background:#111b2c;box-shadow:0 24px 70px #0009}svg{display:block;width:100%;height:auto;aspect-ratio:512/894}.controls{display:flex;align-items:center;gap:10px;padding:12px 2px 0}button{background:#27364f;color:#fff;border:1px solid #61718b;border-radius:10px;padding:10px 16px;font-weight:650}input{flex:1;min-width:0;accent-color:#a6d59b}.time{font-variant-numeric:tabular-nums;color:#c9d4e5;min-width:98px;text-align:right;font-size:12px}.hint{color:#aab8ce;font-size:12px;margin:9px 2px 0}.tag{color:#b7d6b2;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 2px 8px}
+</style></head><body><main class="app"><p class="tag">Coded animation · rebuild v2</p><div class="stage"><svg id="art" viewBox="0 0 512 894" role="img" aria-label="A person protects young trees as they grow through changing weather">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#343b69"/><stop offset=".48" stop-color="#a77b9c"/><stop offset="1" stop-color="#f2bd9a"/></linearGradient>
+ <linearGradient id="soil" x2="0" y2="1"><stop stop-color="#59464a"/><stop offset=".25" stop-color="#3b303c"/><stop offset="1" stop-color="#171d2d"/></linearGradient>
+ <linearGradient id="bark" x2="1"><stop stop-color="#55382f"/><stop offset=".35" stop-color="#bd8060"/><stop offset=".62" stop-color="#87533f"/><stop offset="1" stop-color="#4b342f"/></linearGradient>
+ <linearGradient id="glass" x2="1"><stop stop-color="#d8f3ff" stop-opacity=".04"/><stop offset=".5" stop-color="#c5eaff" stop-opacity=".2"/><stop offset="1" stop-color="#f4ffff" stop-opacity=".06"/></linearGradient>
+ <radialGradient id="leaf"><stop stop-color="#a5c985"/><stop offset=".45" stop-color="#4f9569"/><stop offset="1" stop-color="#174c43"/></radialGradient>
+ <radialGradient id="leafLight"><stop stop-color="#c0d99a"/><stop offset=".55" stop-color="#6ca777"/><stop offset="1" stop-color="#245849"/></radialGradient>
+ <linearGradient id="lightning" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a7c9ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+ <clipPath id="soilClip"><path d="M0 590 Q90 577 165 586 T320 590 T512 580V894H0Z"/></clipPath>
+</defs>
+<g id="camera">
+ <rect id="skyRect" width="512" height="610" fill="url(#sky)"/>
+ <g id="stars" opacity=".35" fill="#fff"><circle cx="42" cy="68" r="1.5"/><circle cx="142" cy="112" r="1"/><circle cx="382" cy="82" r="1.4"/><circle cx="461" cy="155" r="1"/><circle cx="286" cy="48" r="1.2"/></g>
+ <g id="clouds" fill="#fff" opacity=".18"><path d="M-30 125q28-34 62-8 34-42 72-7 35-15 58 18-47 16-192 7z"/><path d="M280 160q36-43 76-9 38-42 75-4 40-10 70 24-85 18-221 2z"/></g>
+ <g id="stormClouds" opacity="0"><path d="M-20 90q35-48 75-15 35-55 85-14 48-40 89 7 52-49 100-1 55-20 99 31v108H-20Z" fill="#202b43"/><path d="M-10 170q50-35 90 0 45-40 92-4 42-28 87 7 47-36 95 2 48-24 88 10v65H-10Z" fill="#2a354e" opacity=".9"/></g>
+ <g id="distant" opacity=".48" fill="#39445b"><path d="M0 505q60-45 120 0 60-55 122-1 63-52 126 0 68-48 144 0v100H0Z"/></g>
+ <g id="soilBase"><path d="M0 590 Q90 577 165 586 T320 590 T512 580V894H0Z" fill="url(#soil)"/><path d="M0 590Q90 577 165 586T320 590T512 580" fill="none" stroke="#a28a70" stroke-width="5"/><path d="M0 581Q90 570 165 578T320 582T512 572" fill="none" stroke="#a3bb83" stroke-width="4"/></g>
+ <g id="stones" clip-path="url(#soilClip)" fill="#252c3d" stroke="#74616a" stroke-width="1.5"><ellipse cx="34" cy="680" rx="15" ry="8"/><ellipse cx="104" cy="754" rx="10" ry="6"/><ellipse cx="198" cy="663" rx="12" ry="7"/><ellipse cx="289" cy="795" rx="18" ry="9"/><ellipse cx="434" cy="702" rx="13" ry="7"/><ellipse cx="475" cy="844" rx="17" ry="9"/><ellipse cx="68" cy="858" rx="13" ry="7"/><ellipse cx="355" cy="650" rx="9" ry="5"/></g>
+ <g id="rootGroup" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="rootsA" stroke="#98634e" stroke-width="9"><path d="M255 588Q236 635 206 666T159 753T117 861"/><path d="M257 591Q285 633 320 663T366 739T418 824"/><path d="M251 602Q244 659 263 703T252 800T275 887"/><path d="M250 620Q211 645 181 654T128 704"/><path d="M300 639Q345 640 386 665T471 716"/></g>
+  <g stroke="#d39a72" stroke-width="2.4" opacity=".75"><path d="M255 588Q236 635 206 666T159 753T117 861M257 591Q285 633 320 663T366 739T418 824M251 602Q244 659 263 703T252 800T275 887M250 620Q211 645 181 654T128 704M300 639Q345 640 386 665T471 716"/></g>
+  <g stroke="#79503f" stroke-width="5"><path d="M207 666Q177 690 174 729M320 663Q344 687 339 720M263 703Q294 725 301 756M181 654Q156 663 144 684M386 665Q418 677 433 700"/></g>
+ </g>
+ <g id="treeMature" transform="translate(270 590)">
+  <g id="trunk" fill="url(#bark)" stroke="#51392f" stroke-width="2"><path d="M-12 5Q-22-56-8-115Q-17-173-42-217Q-19-204-3-169Q-2-223 11-262Q22-216 13-174Q41-207 62-217Q31-170 19-120Q25-51 13 5Z"/><path d="M-2-112Q-53-151-80-190Q-43-175-16-147M10-151Q49-171 74-203Q53-158 17-128" fill="none" stroke="#875640" stroke-width="13"/></g>
+  <g id="barkLines" fill="none" stroke="#d49a71" stroke-width="2" opacity=".5"><path d="M-8-13Q-1-80-11-131M8-25Q4-89 18-137M-1-153Q-28-178-47-190M16-166Q41-190 59-202"/></g>
+  <g id="canopy" stroke="#245345" stroke-width="1.5">
+   <ellipse cx="-66" cy="-205" rx="48" ry="37" fill="url(#leaf)"/><ellipse cx="-33" cy="-239" rx="54" ry="47" fill="url(#leafLight)"/><ellipse cx="20" cy="-247" rx="58" ry="48" fill="url(#leaf)"/><ellipse cx="68" cy="-211" rx="48" ry="39" fill="url(#leafLight)"/><ellipse cx="2" cy="-201" rx="65" ry="43" fill="url(#leaf)"/><ellipse cx="-91" cy="-181" rx="30" ry="25" fill="url(#leafLight)"/>
+   <g id="leafDetail" fill="#a8ca86" stroke="none" opacity=".7"></g>
+  </g>
+ </g>
+ <g id="youngTree" transform="translate(116 590) scale(.52)"><path d="M-3 0Q-7-55 0-110L4-151 12-111 9 0Z" fill="url(#bark)"/><g fill="url(#leafLight)" stroke="#285747" stroke-width="2"><ellipse cx="0" cy="-155" rx="23" ry="32"/><ellipse cx="-12" cy="-132" rx="18" ry="20"/><ellipse cx="14" cy="-131" rx="18" ry="21"/></g></g>
+ <g id="dome" transform="translate(115 590)"><path d="M-35 0V-120Q-35-161 0-161T35-120V0" fill="url(#glass)" stroke="#d4efff" stroke-width="3.5"/><path d="M-26-16V-118Q-26-147-9-151" fill="none" stroke="#fff" stroke-width="3" opacity=".45"/><path d="M-36 0H36" stroke="#d8efff" stroke-width="5"/><circle cy="-165" r="4" fill="#e6cf83" stroke="#fff4c9"/><path d="M26-120V-14" stroke="#fff" stroke-width="2" opacity=".3"/></g>
+ <g id="seedling" transform="translate(116 589)"><path d="M0 0Q0-13 1-34" stroke="#497b49" stroke-width="3" fill="none"/><path d="M1-23Q-25-43-30-24Q-17-10 1-23Z" fill="#6fae64" stroke="#376d4c"/><path d="M1-31Q23-54 31-35Q22-18 1-31Z" fill="#8dc875" stroke="#467d4d"/><path d="M-2-2Q0-8 5-3" stroke="#b0d88b" stroke-width="2" fill="none"/></g>
+ <g id="person" transform="translate(184 590)" stroke="#e6edf5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <circle id="head" cx="0" cy="-83" r="9" fill="#dce8f1" stroke="#8293a9" stroke-width="2"/>
+  <path id="body" d="M0-72Q-2-47 0-22"/><path id="armL" d="M-1-62Q-17-45-24-24"/><path id="armR" d="M0-62Q18-52 27-35"/><path id="legL" d="M0-22Q-14-10-20 0"/><path id="legR" d="M0-22Q12-11 17 0"/>
+ </g>
+ <g id="peopleExtras" opacity="0"></g>
+ <g id="rain" opacity="0" stroke="#b9d6f4" stroke-width="2" stroke-linecap="round"><path d="M30 210l-13 27M88 278l-13 27M154 198l-13 27M220 300l-13 27M302 225l-13 27M376 294l-13 27M450 200l-13 27M490 340l-13 27M52 420l-13 27M128 480l-13 27M252 455l-13 27M343 475l-13 27M423 445l-13 27"/></g>
+ <path id="lightningBolt" d="M390 130l-28 70 24-5-36 84 61-94-27 4 29-59Z" fill="url(#lightning)" opacity="0" filter="url(#glow)"/>
+ <g id="windLines" opacity="0" fill="none" stroke="#c5d6ec" stroke-width="2" stroke-linecap="round"><path d="M15 260q55-24 110 0M280 335q70-28 140-2M40 420q65-20 110 2M330 500q75-25 150-1"/></g>
+ <g id="caption" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle" fill="#fff" stroke="#303448" stroke-width="2.4" paint-order="stroke"><text id="captionText" x="256" y="78">SHELTERED</text></g>
+ <g id="vignette"><rect width="512" height="894" fill="none" stroke="#101522" stroke-width="32" opacity=".2"/></g>
+</g></svg></div>
+<div class="controls"><button id="play">Pause</button><input id="scrub" type="range" min="0" max="47.833" step="0.0333" value="0" aria-label="Timeline"><span class="time" id="clock">0.00 / 47.83s</span></div><p class="hint">Drag the timeline to inspect each beat. This is a detailed procedural rebuild with layered SVG artwork, articulated character poses, tree growth, roots, glass, lighting and storm effects.</p></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),D=47.833,svg=$('art'),scrub=$('scrub'),clock=$('clock'),play=$('play');let t=0,playing=true,last=performance.now();
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=(a,b,x)=>{let q=clamp((x-a)/(b-a));return q*q*(3-2*q)},mix=(a,b,p)=>a+(b-a)*p;
+const set=(id,k,v)=>$(id).setAttribute(k,v);
+// Small individual foliage highlights make the canopy read as textured leaves, not flat blobs.
+const details=$('leafDetail');for(let i=0;i<115;i++){let a=i*2.399,r=Math.sqrt((i+.5)/115),x=Math.cos(a)*78*r,y=-222+Math.sin(a)*54*r;let e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('rx',2.2+(i%3)*.65);e.setAttribute('ry',1.5+(i%2)*.7);e.setAttribute('transform',`rotate(${(i*37)%80-40} ${x} ${y})`);e.setAttribute('fill',i%4?'#a8ca86':'#d0df9d');e.setAttribute('opacity',.28+(i%5)*.09);details.appendChild(e)}
+function personPose(kind,p){let body,al,ar,ll,lr,head;
+ if(kind==='kneel'){body='M0-72Q-9-47-27-35';al='M-8-61Q-28-49-36-31';ar='M-8-60Q10-48 25-37';ll='M-27-35Q-46-18-52-1';lr='M-27-35Q-8-16 10-3';head=[-8,-82]}
+ else if(kind==='reach'){body='M0-72Q-2-48 0-23';al='M0-63Q-20-55-36-71';ar='M0-62Q23-75 41-97';ll='M0-23Q-17-10-22 0';lr='M0-23Q16-12 20 0';head=[0,-83]}
+ else if(kind==='fall'){body='M0-72Q20-58 38-48';al='M8-63Q-8-47-20-44';ar='M20-57Q39-63 53-59';ll='M38-48Q51-31 62-21';lr='M38-48Q20-31 4-18';head=[-3,-82]}
+ else if(kind==='plant'){body='M0-72Q-8-48-19-34';al='M-4-61Q-25-47-36-31';ar='M-4-60Q15-49 24-28';ll='M-19-34Q-36-15-48-2';lr='M-19-34Q-3-15 10 0';head=[-2,-83]}
+ else {body='M0-72Q-2-47 0-22';al='M0-62Q-15-47-23-25';ar='M0-62Q15-49 23-27';ll='M0-22Q-12-9-14 0';lr='M0-22Q12-9 14 0';head=[0,-83]}
+ set('body','d',body);set('armL','d',al);set('armR','d',ar);set('legL','d',ll);set('legR','d',lr);set('head','cx',head[0]);set('head','cy',head[1]);
+}
+function update(time){let grow=sm(3,10,time),storm=sm(18,21,time)*(1-sm(27,29,time)),recover=sm(28,31,time),ending=sm(42,45,time);
+ // Sky shifts from twilight to pink/gold, then storm and clear dawn.
+ let sky=storm?'#18243b':time<18?'#b58aa4':time<28?'#17243a':'#e7a6a4';$('skyRect').setAttribute('fill',sky);$('stormClouds').setAttribute('opacity',storm);$('clouds').setAttribute('opacity',1-storm*.65);$('stars').setAttribute('opacity',.1+storm*.5);
+ set('rain','opacity',storm*.82);set('windLines','opacity',storm*.62);set('lightningBolt','opacity',storm*(Math.sin(time*4.4)>0.78?1:0));
+ // Mature tree grows into frame; early saplings stay protected beneath glass.
+ let treeScale=mix(.02,1,grow);set('treeMature','transform',`translate(${mix(420,270,grow)} 590) scale(${treeScale}) rotate(${storm*3*Math.sin(time*3)})`);
+ set('youngTree','opacity',time<10?1:0);set('dome','opacity',time<7?1:time>34&&time<42?1:0);set('seedling','opacity',time<7?1:time>35?1:0);
+ set('rootGroup','opacity',.25+grow*.75);set('rootGroup','transform',`translate(${mix(150,0,grow)} ${mix(80,0,grow)}) scale(1 ${mix(.15,1,grow)})`);
+ // Early sequence uses several saplings and a person moving between protective domes.
+ if(time<5){set('youngTree','transform','translate(116 590) scale(.55)');set('person','transform',`translate(${mix(190,166,sm(1,4,time))} 590)`);personPose('kneel',time)}
+ else if(time<10){set('person','transform',`translate(${mix(175,290,sm(5,9,time))} 590)`);personPose('reach',time)}
+ else if(time<18){set('person','transform',`translate(${mix(290,235,sm(10,17,time))} 590)`);personPose(time<13?'stand':'reach',time)}
+ else if(time<28){set('person','transform',`translate(${mix(230,120,sm(19,23,time))} 590) rotate(${storm*15})`);personPose(time<22?'fall':'kneel',time)}
+ else if(time<35){set('person','transform',`translate(${mix(145,240,sm(28,34,time))} 590)`);personPose('stand',time)}
+ else {set('person','transform',`translate(${mix(240,170,sm(35,40,time))} 590)`);personPose(time<38?'kneel':time<42?'reach':'plant',time)}
+ // Camera framing subtly follows the action and then settles on the planted sapling.
+ let z=1+0.08*sm(10,14,time)-.05*sm(17,19,time)+.035*sm(35,39,time);set('camera','transform',`translate(${(1-z)*256} ${(1-z)*590}) scale(${z})`);
+ let caption='';if(time<3.5)caption='SHELTERED';else if(time<7)caption='YEAR 1';else if(time<12)caption='YEAR 5';else if(time<17)caption='GROWING';else if(time<28)caption='THE STORM';else if(time<35)caption='ROOTED';else if(time<42)caption='PROTECT WHAT GROWS';else if(time<45)caption='NO WIND,';else caption='NO WIND.  NO ROOTS.';$('captionText').textContent=caption;
+ // Storm bends the tree canopy and branches as a single flexible silhouette.
+ set('canopy','transform',`rotate(${storm*7*Math.sin(time*3)} 0 -220)`);set('trunk','transform',`skewX(${storm*4*Math.sin(time*2.7)})`);
+}
+function draw(){update(t);scrub.value=t;clock.textContent=`${t.toFixed(2)} / ${D.toFixed(2)}s`;play.textContent=playing?'Pause':'Play'}
+function tick(now){let dt=Math.min(.05,(now-last)/1000);last=now;if(playing){t+=dt;if(t>=D){t=D;playing=false}}draw();requestAnimationFrame(tick)}
+play.addEventListener('click',()=>{if(t>=D)t=0;playing=!playing;last=performance.now();draw()});scrub.addEventListener('input',()=>{t=+scrub.value;draw()});document.addEventListener('visibilitychange',()=>last=performance.now());draw();requestAnimationFrame(tick);
+})();
+</script></body></html>
